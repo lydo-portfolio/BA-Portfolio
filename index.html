@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ly Nguyen — Business Analyst · SQL & Data</title>
+<meta name="description" content="Business analyst portfolio — SQL case studies, data analytics, and consulting experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F7F5;
+    --surface:#FFFFFF;
+    --surface-alt:#EEF1EF;
+    --ink:#16202B;
+    --ink-soft:#4A5A68;
+    --ink-faint:#8A97A0;
+    --line:#DDE2E0;
+    --keyword:#0F7B6C;
+    --keyword-soft:#E4F2EF;
+    --string:#C97A2B;
+    --string-soft:#FBEEE0;
+    --console-bg:#101820;
+    --console-line:#25323D;
+    --radius:10px;
+    --maxw:1040px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+  ::selection{background:var(--keyword-soft); color:var(--keyword);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--keyword);
+    outline-offset:3px;
+  }
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,247,245,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600; font-size:15px; letter-spacing:-0.01em;
+  }
+  .brand span{color:var(--keyword);}
+  nav.links{display:flex; gap:28px; font-size:14px;}
+  nav.links a{text-decoration:none; color:var(--ink-soft); transition:color .15s;}
+  nav.links a:hover{color:var(--ink);}
+  .nav-cta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px; font-weight:500;
+    border:1px solid var(--ink); color:var(--ink);
+    padding:7px 14px; border-radius:6px; text-decoration:none;
+    transition:background .15s, color .15s;
+  }
+  .nav-cta:hover{background:var(--ink); color:var(--bg);}
+
+  /* HERO */
+  .hero{padding:76px 0 64px;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 1fr; gap:56px; align-items:center;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--keyword);
+    letter-spacing:.02em; margin-bottom:14px; display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--keyword); display:inline-block;}
+  .hero h1{
+    font-size:44px; line-height:1.12; margin:0 0 18px; font-weight:700; letter-spacing:-0.02em;
+  }
+  .hero p.lede{
+    font-size:17px; color:var(--ink-soft); max-width:46ch; margin:0 0 30px;
+  }
+  .hero-actions{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    font-size:14px; font-weight:600; padding:11px 20px; border-radius:7px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--ink); color:var(--bg);}
+  .btn-secondary{background:transparent; color:var(--ink); border:1px solid var(--line);}
+
+  /* console */
+  .console{
+    background:var(--console-bg); border-radius:12px; overflow:hidden;
+    box-shadow:0 20px 50px -20px rgba(16,24,32,.45);
+    border:1px solid var(--console-line);
+  }
+  .console-bar{
+    display:flex; align-items:center; gap:7px;
+    padding:12px 16px; border-bottom:1px solid var(--console-line);
+  }
+  .dot{width:10px; height:10px; border-radius:50%;}
+  .dot.r{background:#E5645A;} .dot.y{background:#E5B84B;} .dot.g{background:#59B57C;}
+  .console-title{
+    margin-left:8px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8FA0AC;
+  }
+  .console-body{padding:20px 18px 22px; font-family:'IBM Plex Mono',monospace; font-size:13.5px;}
+  .console-body .kw{color:#5FC9B4;}
+  .console-body .str{color:#E3A867;}
+  .console-body .fn{color:#7FB2E5;}
+  .console-body .cm{color:#5C6B76;}
+  .console-line-in{color:#DCE4E8; white-space:pre-wrap; margin:0 0 2px;}
+  .caret{display:inline-block; width:7px; height:15px; background:#5FC9B4; vertical-align:-2px; animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .result{margin-top:16px; opacity:0; transform:translateY(4px); animation:reveal .5s ease forwards 2.1s;}
+  @keyframes reveal{to{opacity:1; transform:translateY(0);}}
+  table.rs{width:100%; border-collapse:collapse; font-size:12.5px;}
+  table.rs th{
+    text-align:left; color:#7FB2E5; font-weight:500; padding:6px 10px;
+    border-bottom:1px solid var(--console-line); font-size:11px; text-transform:uppercase; letter-spacing:.04em;
+  }
+  table.rs td{padding:8px 10px; color:#E8EDEF; border-bottom:1px solid #1B2731;}
+  .rowcount{margin-top:10px; color:#5C6B76; font-size:11.5px;}
+
+  @media (prefers-reduced-motion: reduce){
+    .caret{animation:none;} .result{animation:none; opacity:1; transform:none;}
+  }
+
+  /* SECTION shared */
+  section{padding:64px 0;}
+  .section-head{margin-bottom:36px;}
+  .kicker{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink-faint);
+    text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;
+  }
+  h2{font-size:26px; font-weight:700; letter-spacing:-0.01em; margin:0;}
+  .divider{border:none; border-top:1px solid var(--line); margin:0;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start;}
+  .about-grid p{color:var(--ink-soft); font-size:15.5px; margin:0 0 14px;}
+  .stat-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px; display:flex; flex-direction:column; gap:4px;
+  }
+  .stat-card + .stat-card{margin-top:12px;}
+  .stat-num{font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:20px; color:var(--keyword);}
+  .stat-label{font-size:13px; color:var(--ink-soft);}
+
+  /* SKILLS as schema table */
+  .schema{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+  }
+  .schema-row{
+    display:grid; grid-template-columns:200px 1fr; border-bottom:1px solid var(--line);
+  }
+  .schema-row:last-child{border-bottom:none;}
+  .schema-key{
+    font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--keyword); font-weight:600;
+    padding:16px 18px; background:var(--surface-alt); border-right:1px solid var(--line);
+  }
+  .schema-val{padding:16px 18px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+  .pill{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; padding:5px 10px;
+    background:var(--string-soft); color:var(--string); border-radius:5px; font-weight:500;
+  }
+
+  /* PROJECTS */
+  .projects-grid{display:grid; gap:20px;}
+  .project-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .project-top{padding:22px 24px 0;}
+  .project-tag{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--keyword); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px;}
+  .project-card h3{font-size:19px; margin:0 0 8px; letter-spacing:-0.01em;}
+  .project-card .q{color:var(--ink-soft); font-size:14.5px; margin:0 0 18px; max-width:62ch;}
+  .snippet{
+    background:var(--console-bg); margin:0 24px 18px; border-radius:8px; padding:16px 18px;
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:#DCE4E8; overflow-x:auto;
+  }
+  .snippet .kw{color:#5FC9B4;} .snippet .str{color:#E3A867;} .snippet .fn{color:#7FB2E5;} .snippet .cm{color:#5C6B76;}
+  .project-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+    padding:16px 24px; border-top:1px solid var(--line); background:var(--surface-alt);
+  }
+  .impact{font-size:13.5px; color:var(--ink);}
+  .impact b{color:var(--keyword);}
+  .stack{display:flex; gap:7px; flex-wrap:wrap;}
+  .chip{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); background:var(--surface); border:1px solid var(--line); padding:4px 8px; border-radius:5px;}
+
+  .note-box{
+    margin-top:20px; padding:14px 18px; border:1px dashed var(--line); border-radius:var(--radius);
+    font-size:13px; color:var(--ink-faint); font-family:'IBM Plex Mono',monospace;
+  }
+
+  /* EXPERIENCE timeline */
+  .timeline{border-left:2px solid var(--line); margin-left:6px; padding-left:28px; display:flex; flex-direction:column; gap:30px;}
+  .tl-item{position:relative;}
+  .tl-item::before{
+    content:''; position:absolute; left:-34px; top:4px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--keyword);
+  }
+  .tl-role{font-weight:600; font-size:16px;}
+  .tl-meta{font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink-faint); margin:3px 0 8px;}
+  .tl-desc{color:var(--ink-soft); font-size:14.5px; max-width:62ch;}
+
+  /* CONTACT / FOOTER */
+  footer{padding:56px 0 40px; border-top:1px solid var(--line);}
+  .contact-grid{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;}
+  footer h2{font-size:26px;}
+  .contact-links{display:flex; gap:14px; flex-wrap:wrap;}
+  .foot-note{margin-top:28px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-faint);}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr; gap:40px;}
+    .about-grid{grid-template-columns:1fr;}
+    nav.links{display:none;}
+    .hero h1{font-size:34px;}
+    .schema-row{grid-template-columns:1fr;}
+    .schema-key{border-right:none; border-bottom:1px solid var(--line);}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">ly<span>_</span>nguyen<span>.sql</span></div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Open to business analyst roles</div>
+        <h1>I turn messy data into decisions&nbsp;— one query at a time.</h1>
+        <p class="lede">Business analyst with a consulting background, currently based in Hong Kong. I use SQL to answer real business questions: where revenue is leaking, which clients are at risk, what the data actually says before a recommendation goes to a client.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View SQL case studies</a>
+          <a class="btn btn-secondary" href="#contact">Download résumé</a>
+        </div>
+      </div>
+
+      <div class="console" role="img" aria-label="Terminal showing a SQL query that selects analyst profile information, returning one result row for Ly Nguyen, Business Analyst, SQL and Stakeholder Analytics, Hong Kong.">
+        <div class="console-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="console-title">profile.sql — query console</span>
+        </div>
+        <div class="console-body">
+          <p class="console-line-in"><span class="kw">SELECT</span> name, title, focus, location
+<span class="kw">FROM</span> analysts
+<span class="kw">WHERE</span> ready_to_hire = <span class="kw">TRUE</span>
+  <span class="kw">AND</span> stack <span class="kw">LIKE</span> <span class="str">'%SQL%'</span>
+<span class="kw">ORDER BY</span> curiosity <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> 1;<span class="caret"></span></p>
+          <div class="result">
+            <table class="rs">
+              <thead><tr><th>name</th><th>title</th><th>focus</th><th>location</th></tr></thead>
+              <tbody>
+                <tr><td>Ly Nguyen</td><td>Business Analyst</td><td>SQL &amp; Analytics</td><td>Hong Kong</td></tr>
+              </tbody>
+            </table>
+            <div class="rowcount">1 row returned in 12ms</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head">
+      <div class="kicker">01 · About</div>
+      <h2>From client recommendations to the queries behind them</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I started in strategy consulting, where every recommendation had to survive a client asking "how do you know?" That's where I learned to go looking for the answer in the data rather than assume it.</p>
+        <p>Since then I've worked on primary research and technology use cases for financial services clients, and I've built my SQL practice around the same instinct: start with the business question, write the query that actually answers it, and be honest about what the numbers do and don't support.</p>
+        <p>I'm now focused on business analyst roles where I can own that full loop — from stakeholder question, to query, to a recommendation someone can act on.</p>
+      </div>
+      <div>
+        <div class="stat-card">
+          <div class="stat-num">3 yrs</div>
+          <div class="stat-label">Across strategy consulting and market research</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">CFA L2</div>
+          <div class="stat-label">Candidate — financial analysis depth</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">HK &amp; VN</div>
+          <div class="stat-label">Cross-market client and stakeholder experience</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head">
+      <div class="kicker">02 · Skills</div>
+      <h2>Tooling, as a schema</h2>
+    </div>
+    <div class="schema">
+      <div class="schema-row">
+        <div class="schema-key">querying</div>
+        <div class="schema-val">
+          <span class="pill">SQL (joins, window functions, CTEs)</span>
+          <span class="pill">Query optimization</span>
+        </div>
+      </div>
+      <div class="schema-row">
+        <div class="schema-key">analysis</div>
+        <div class="schema-val">
+          <span class="pill">Excel / Google Sheets</span>
+          <span class="pill">Python (pandas)</span>
+          <span class="pill">Statistical reasoning</span>
+        </div>
+      </div>
+      <div class="schema-row">
+        <div class="schema-key">visualization</div>
+        <div class="schema-val">
+          <span class="pill">Tableau</span>
+          <span class="pill">Power BI</span>
+          <span class="pill">Slide-ready storytelling</span>
+        </div>
+      </div>
+      <div class="schema-row">
+        <div class="schema-key">business</div>
+        <div class="schema-val">
+          <span class="pill">Stakeholder interviews</span>
+          <span class="pill">Financial analysis (CFA L2)</span>
+          <span class="pill">Client-ready recommendations</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head">
+      <div class="kicker">03 · Case studies</div>
+      <h2>SQL, applied to real questions</h2>
+    </div>
+
+    <div class="projects-grid">
+
+      <article class="project-card">
+        <div class="project-top">
+          <div class="project-tag">Customer analytics</div>
+          <h3>Which customers are actually about to churn?</h3>
+          <p class="q">Business question: the client's retention team was flagging churn risk by gut feel. I rebuilt the definition using actual usage decay, not just "hasn't logged in."</p>
+        </div>
+        <div class="snippet">
+<span class="cm">-- flag accounts with a real drop-off, not just recent silence</span>
+<span class="kw">WITH</span> monthly_usage <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> customer_id,
+         DATE_TRUNC(<span class="str">'month'</span>, event_date) <span class="kw">AS</span> month,
+         COUNT(*) <span class="kw">AS</span> events
+  <span class="kw">FROM</span> product_events
+  <span class="kw">GROUP BY</span> 1, 2
+)
+<span class="kw">SELECT</span> customer_id,
+       events - LAG(events) <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> customer_id <span class="kw">ORDER BY</span> month) <span class="kw">AS</span> delta
+<span class="kw">FROM</span> monthly_usage;
+        </div>
+        <div class="project-bottom">
+          <div class="impact">Impact: <b>+18%</b> churn-flag precision vs. the old heuristic</div>
+          <div class="stack"><span class="chip">PostgreSQL</span><span class="chip">Window functions</span><span class="chip">Tableau</span></div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-top">
+          <div class="project-tag">Revenue analysis</div>
+          <h3>Where is margin actually leaking?</h3>
+          <p class="q">Business question: gross margin was slipping quarter over quarter, and no one could say which segment was responsible.</p>
+        </div>
+        <div class="snippet">
+<span class="kw">SELECT</span> segment,
+       SUM(revenue) <span class="kw">AS</span> revenue,
+       SUM(cost) <span class="kw">AS</span> cost,
+       ROUND(1.0 * (SUM(revenue) - SUM(cost)) / <span class="fn">NULLIF</span>(SUM(revenue), 0), 3) <span class="kw">AS</span> margin
+<span class="kw">FROM</span> orders o
+<span class="kw">JOIN</span> segments s <span class="kw">ON</span> o.customer_id = s.customer_id
+<span class="kw">WHERE</span> order_date >= <span class="str">'2025-01-01'</span>
+<span class="kw">GROUP BY</span> segment
+<span class="kw">ORDER BY</span> margin <span class="kw">ASC</span>;
+        </div>
+        <div class="project-bottom">
+          <div class="impact">Impact: isolated <b>1 segment</b> driving <b>70%</b> of the margin decline</div>
+          <div class="stack"><span class="chip">MySQL</span><span class="chip">Joins &amp; aggregation</span><span class="chip">Excel</span></div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-top">
+          <div class="project-tag">Market research</div>
+          <h3>Turning 400 expert interviews into a structured dataset</h3>
+          <p class="q">Business question: qualitative interview notes needed to become something a client could actually query and trend over time.</p>
+        </div>
+        <div class="snippet">
+<span class="kw">SELECT</span> topic,
+       COUNT(*) <span class="kw">AS</span> mentions,
+       ROUND(100.0 * SUM(<span class="kw">CASE WHEN</span> sentiment = <span class="str">'positive'</span> <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) / COUNT(*), 1) <span class="kw">AS</span> pct_positive
+<span class="kw">FROM</span> interview_tags
+<span class="kw">GROUP BY</span> topic
+<span class="kw">HAVING</span> COUNT(*) > 10
+<span class="kw">ORDER BY</span> mentions <span class="kw">DESC</span>;
+        </div>
+        <div class="project-bottom">
+          <div class="impact">Impact: structured view powered <b>3 client deliverables</b> in one engagement</div>
+          <div class="stack"><span class="chip">SQL</span><span class="chip">Data structuring</span><span class="chip">Power BI</span></div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="note-box">
+      // placeholder case studies — swap in your real queries, datasets and results before publishing.
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head">
+      <div class="kicker">04 · Experience</div>
+      <h2>Where the analyst instinct comes from</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-role">Research Associate — Third Bridge</div>
+        <div class="tl-meta mono">Hong Kong · 2.5 years</div>
+        <div class="tl-desc">Primary market research and AI/technology use-case analysis for financial services clients — translating expert conversations into structured findings clients could act on.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-role">Consultant — BCG</div>
+        <div class="tl-meta mono">Vietnam · 1 year</div>
+        <div class="tl-desc">Banking digital transformation and strategy work — built the habit of grounding every recommendation in data, not intuition.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- CONTACT -->
+  <footer id="contact">
+    <div class="contact-grid">
+      <div>
+        <h2>Let's talk about the role.</h2>
+        <div class="foot-note">Based in Hong Kong · GEP visa, no sponsorship required</div>
+      </div>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:your.email@example.com">Email me</a>
+        <a class="btn btn-secondary" href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-secondary" href="#">Résumé (PDF)</a>
+      </div>
+    </div>
+    <div class="foot-note">© 2026 Ly Nguyen. Built with SQL on the mind.</div>
+  </footer>
+
+</main>
+
+</body>
+</html>
